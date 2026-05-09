@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Carta para Ti</title>
+    <style>
+        :root {
+            --color-fondo: #fdf2f2;
+            --color-carta: #ffffff;
+            --color-primario: #ff8fa3;
+            --color-texto: #5a5a5a;
+        }
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap');
+
+        body {
+            background-color: var(--color-fondo);
+            font-family: 'Quicksand', sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .hoja {
+            background-color: var(--color-carta);
+            width: 100%;
+            max-width: 550px;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 143, 163, 0.2);
+            text-align: center;
+            border: 1px solid #ffe5ec;
+            animation: fundido 1.5s ease-in;
+        }
+
+        @keyframes fundido {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* FOTO AL PRINCIPIO - RUTA ACTUALIZADA */
+        .foto-mama {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%; 
+            object-fit: cover;
+            border: 6px solid var(--color-primario);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+            transition: transform 0.3s;
+        }
+
+        .foto-mama:hover {
+            transform: scale(1.05);
+        }
+
+        h2 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--color-primario);
+            font-size: 2.5rem;
+            margin-top: 0;
+        }
+
+        /* TEXTO ABAJO DE LA FOTO */
+        .texto-bonito {
+            color: var(--color-texto);
+            line-height: 1.8;
+            font-size: 1.15rem;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .firma {
+            margin-top: 30px;
+            font-family: 'Dancing Script', cursive;
+            color: var(--color-primario);
+            font-size: 1.8rem;
+        }
+
+        .boton-final {
+            display: inline-block;
+            margin: 30px auto 0 auto;
+            background-color: var(--color-primario);
+            color: white;
+            text-decoration: none;
+            padding: 12px 26px;
+            border-radius: 24px;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .boton-final:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(255, 143, 163, 0.35);
+        }
+
+        /* Animación de corazoncitos cayendo */
+        .corazon-animado {
+            position: absolute;
+            color: var(--color-primario);
+            animation: lluvia linear forwards;
+            z-index: -1;
+        }
+
+        @keyframes lluvia {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hoja">
+        <!-- RUTA ACTUALIZADA: Carpeta 'imagen' y archivo 'Mama' -->
+        <!-- Si tu imagen es .png, cambia el .jpg por .png abajo -->
+        <img src="Imagen/Mama.jpeg" alt="Mamá" class="foto-mama">
+
+        <h2>Para la mejor Mamá del mundo</h2>
+
+        <div class="texto-bonito">
+            Mamá, no hay palabras suficientes para agradecerte todo lo que haces por mí. 
+            Eres mi ejemplo a seguir, mi refugio y mi mayor bendición. 
+            
+            Gracias por estar conmigo en cada paso, por tus abrazos que lo curan todo y por ese amor infinito que solo tú sabes dar.
+             Mamá, gracias por cada sacrificio, cada consejo y cada momento en el que estuviste a mi lado. 
+             Muchas veces no encuentro las palabras correctas para agradecerte todo lo que haces por mí, 
+             pero quiero que sepas que eres una de las personas más importantes de mi vida. Si hoy soy fuerte,
+              es porque siempre conté contigo y nunca me dejaste solo.
+
+¡Te quiero con todo mi corazón!
+        </div>
+
+        <div class="firma">Con mucho amor, tu hijo.</div>
+        <a href="abuelita.html" class="boton-final">
+            y otra cosa más
+        </a>
+    </div>
+
+    <script>
+        // Función para crear corazones flotantes de fondo
+        function crearCorazon() {
+            const corazon = document.createElement('div');
+            corazon.className = 'corazon-animado';
+            corazon.innerText = '❤';
+            corazon.style.left = Math.random() * 100 + "vw";
+            corazon.style.animationDuration = (Math.random() * 3 + 2) + "s";
+            corazon.style.fontSize = (Math.random() * 20 + 10) + "px";
+            document.body.appendChild(corazon);
+            setTimeout(() => { corazon.remove(); }, 5000);
+        }
+        setInterval(crearCorazon, 500);
+    </script>
+
+</body>
+</html>
